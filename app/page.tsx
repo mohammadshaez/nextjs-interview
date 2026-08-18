@@ -92,19 +92,31 @@ export default function Home() {
           </div>
           <div>
             <RoudedButton
-              // className="rounded-lg bg-slate-500 p-4 hover:bg-slate-700 text-white"
               text="Calculate"
               onClick={() => {
                 // Calculate maturity amount and interest earned
                 const principal = sliderDepositAmount;
                 const rate = sliderRateOfReturn / 100;
                 const time = sliderTimePeriod;
-                const maturity = principal * Math.pow(1 + rate, time);
-                setMaturityAmount(maturity);
-                setInterestEarned(maturity - principal);
+                // const maturity = principal * Math.pow(1 + rate, time);
+                const interestPayoutFactor =
+                  selectedinterestPayout === "Monthly"
+                    ? 12
+                    : selectedinterestPayout === "Quarterly"
+                      ? 4
+                      : selectedinterestPayout === "Half-Yearly"
+                        ? 2
+                        : 1;
+                const maturityWithPayout =
+                  principal *
+                  Math.pow(
+                    1 + rate / interestPayoutFactor,
+                    interestPayoutFactor * time,
+                  );
+                setMaturityAmount(maturityWithPayout);
+                setInterestEarned(maturityWithPayout - principal);
               }}
             />
-            {/* Formula: \(M = P + (\frac{P \times r \times t}{100})\)M: Maturity AmountP: Principal (deposit amount)r: Annual interest rate (in percentage)t: Tenure in years (or days/365 */}
           </div>
         </div>
         {/* right */}
