@@ -1,69 +1,135 @@
+"use client";
 import Image from "next/image";
+import "./globals.css";
+import { useState } from "react";
+import NativeSlider from "../comps/NativeSlider";
+import RoudedButton from "../comps/RoundedButton";
+import BarChart from "../comps/BarChart";
 
 export default function Home() {
+  const [sliderDepositAmount, setSliderDepositAmount] = useState(10000);
+  const [sliderRateOfReturn, setSliderRateOfReturn] = useState(5);
+  const [sliderTimePeriod, setSliderTimePeriod] = useState(1);
+  const interestPayoutOptions = [
+    "Monthly",
+    "Quarterly",
+    "Half-Yearly",
+    "Yearly",
+  ];
+  const [selectedinterestPayout, setSelectedinterestPayout] =
+    useState("Monthly");
+
+  const [maturityAmount, setMaturityAmount] = useState(0);
+  const [interestEarned, setInterestEarned] = useState(0);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+    <main className="flex min-h-screen flex-col items-center justify-between p-24">
+      <div className="text-sm lg:flex h-full w-full">
+        {/* left */}
+        <div className="bg-white max-w-full w-1/2 items-center justify-between font-mono text-sm p-5">
+          <div>
+            <h1 className="text-4xl text-[#a08569]">FD Calculator</h1>
+            <h5>Calculate your Fixed Deposit returns</h5>
+          </div>
+          <div className="flex justify-between w-full">
+            <h3 className="text-2xl text-[#a08569]">Deposit Amount</h3>
+            <div className="rounded-lg bg-slate-500 p-4 text-white  ">
+              {sliderDepositAmount}
+            </div>
+          </div>
+          <NativeSlider
+            value={sliderDepositAmount}
+            setValue={setSliderDepositAmount}
+            min={0}
+            max={100000}
+          />
+
+          {/* Rate of Return */}
+          <div>
+            <div className="flex justify-between w-full">
+              <h3 className="text-2xl text-[#a08569]">Rate of return</h3>
+              <div className="rounded-lg bg-slate-500 p-4 text-white">
+                {sliderRateOfReturn}%
+              </div>
+            </div>
+            <NativeSlider
+              value={sliderRateOfReturn}
+              setValue={setSliderRateOfReturn}
+              min={0}
+              max={20}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+
+          {/* Interest payout  */}
+          <div className="flex justify-between my-5">
+            <h3 className="text-2xl text-[#a08569]">Interest Payout</h3>
+            <div className="flex gap-2">
+              {interestPayoutOptions.map((payout) => (
+                <RoudedButton
+                  key={payout}
+                  text={payout}
+                  onClick={() => setSelectedinterestPayout(payout)}
+                  active={selectedinterestPayout === payout}
+                ></RoudedButton>
+              ))}
+            </div>
+          </div>
+
+          {/* Time period */}
+          <div>
+            <div className="flex justify-between w-full">
+              <h3 className="text-2xl text-[#a08569]">Time period (years)</h3>
+              <div className="rounded-lg bg-slate-500 p-4 text-white">
+                {sliderTimePeriod}
+              </div>
+            </div>
+            <NativeSlider
+              value={sliderTimePeriod}
+              setValue={setSliderTimePeriod}
+              min={0}
+              max={30}
+            />
+          </div>
+          <div>
+            <RoudedButton
+              // className="rounded-lg bg-slate-500 p-4 hover:bg-slate-700 text-white"
+              text="Calculate"
+              onClick={() => {
+                // Calculate maturity amount and interest earned
+                const principal = sliderDepositAmount;
+                const rate = sliderRateOfReturn / 100;
+                const time = sliderTimePeriod;
+                const maturity = principal * Math.pow(1 + rate, time);
+                setMaturityAmount(maturity);
+                setInterestEarned(maturity - principal);
+              }}
+            />
+            {/* Formula: \(M = P + (\frac{P \times r \times t}{100})\)M: Maturity AmountP: Principal (deposit amount)r: Annual interest rate (in percentage)t: Tenure in years (or days/365 */}
+          </div>
         </div>
-      </main>
-    </div>
+        {/* right */}
+
+        <div className="bg-[#a08569] text-white z-10 max-w-full w-1/2 justify-start font-mono text-sm lg:flex flex-col">
+          <div className="flex justify-start  gap-2 p-5">
+            <div>
+              <p
+                className="
+              text-2xl"
+              >
+                Maturity Amount:
+              </p>
+              <p className="text-4xl">${maturityAmount.toFixed(2)}</p>
+            </div>
+            <div className="ml-10">
+              <p className="text-2xl">Interest Earned:</p>
+              <p className="text-4xl">${interestEarned.toFixed(2)}</p>
+            </div>
+          </div>
+          <div className="flex justify-center items-center mt-5 w-full">
+            <BarChart />
+          </div>
+        </div>
+      </div>
+    </main>
   );
 }
